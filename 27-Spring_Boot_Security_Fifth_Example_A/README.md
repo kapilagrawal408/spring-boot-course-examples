@@ -5,7 +5,7 @@ The Spring Boot application that demonstrates roles and authorities along with c
 ###### Spring Boot Version: 4.1.1
 
 ## What this app demonstrates
-- Creating separate classes for entity, principals and DTOs.
+- Writing AuthenticationProvider and Exception for login failed other than invalid username-password cobination
 - Demonstration roles and authorities
 - Admin registration (if not regitered already) at application startup
 
