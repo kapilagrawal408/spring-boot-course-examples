@@ -14,7 +14,6 @@ Schema
 | 2 | customers             | id, name, email, kyc_status                                |
 | 3 | roles_and_authorities | id, name                                                   |
 | 4 | employee_authorities  | employee_id, authority_id                                  |
-|---|-----------------------|------------------------------------------------------------|
 
 Common actions allowed for all accounts:
 1.	Read own profile
@@ -29,7 +28,6 @@ These are gated by .authenticated() not by any authority.
 | SUSPEND_RESTORE_ACCOUNT    | Suspension is for an employee who is on leave for long period of time like paternity/maternity or sabbatical leave then to restore the account |
 | EXPIRE_ACCOUNT             | Mark an account expired (like employee retires, left the organization or expired), once done can’t be restored                                 |
 | GRANT_REVOKE_AUTHORITY     | Grant/revoke authorities on other employees                                                                                                    |
-|----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
 
 The hierarchy has three Levels
 | **Hierarchy Level** | **Role Name** | **Meaning**                                                                                              |
@@ -37,7 +35,6 @@ The hierarchy has three Levels
 | 1                   | ROLE_TELLER   | No direct permission, can only perform baseline actions yet direct authority can be granted per employee |
 | 2                   | ROLE_MANAGER  | VERIFY_KYC, VIEW_ EMPLOYEES                                                                              |
 | 3                   | ROLE_ADMIN    | VERIFY_KYC, VIEW_ EMPLOYEES, SUSPEND_RESTORE_ACCOUNT, GRANT_REVOKE_AUTHORITY, EXPIRE_ACCOUNT             |
-|---------------------|---------------|----------------------------------------------------------------------------------------------------------|
 
 Seed Data (Customers Only)
 | **Name**   | **KYC status** |
@@ -45,7 +42,6 @@ Seed Data (Customers Only)
 | Mr. Sharma | OVERDUE        |
 | Ms. Iyer   | VERIFIED       |
 | Mr. Khan   | OVERDUE        |
-|------------|----------------|
 
 Seed Data (Employees)
 | **Employee**     | **Role Authority** | **Full List of Direct Permissions**                                                                 | **Status**                       |
@@ -55,7 +51,6 @@ Seed Data (Employees)
 | teller1@bank.com | ROLE_TELLER        | None                                                                                                | ACTIVE                           |
 | teller2@bank.com | ROLE_TELLER        | None                                                                                                | ACTIVE                           |
 | teller3@bank.com | ROLE_TELLER        | None                                                                                                | SUSPENDED<br>(Not able to login) |
-|------------------|--------------------|-----------------------------------------------------------------------------------------------------|----------------------------------|
 
 The delegation scenario (the reason grant/revoke exist):
 RBI mandates all accounts complete KYC within 45 days. The branch has one manager (manager@bank.com) who can normally verify KYC. There are 200 pending customers and one manager. The admin (admin@bank.com) needs help.
@@ -81,7 +76,6 @@ Solution: grant VERIFY_KYC directly to a specific teller (teller2@bank.com) for 
 | POST /admin/employees/{id}/revoke/{authority} | .hasAuthority(“GRANT_REVOKE_AUTHORITY”)  | Revoke an authority from an employee                                            |
 | PATCH /{id}/change_account_status/            | .hasAuthority(“SUSPEND_RESTORE_ACCOUNT”) | Change the account status of an employee from suspended to active or vice versa |
 | PATCH /admin/employees/ {id}/expire           | .hasAuthority(“EXPIRE_ACCOUNT”)          | hasAuthority demo                                                               |
-|-----------------------------------------------|------------------------------------------|---------------------------------------------------------------------------------|
 
 ###### Spring Boot Version: 4.1.1
 
@@ -124,7 +118,10 @@ spring.jpa.hibernate.ddl-auto=update
 
 Once the application is started, we have following entries in the database tables
 
+```
 mysql> SELECT * FROM customers;
+```
+
 +----+--------------------+------------+------------+
 | id | email              | kyc_status | name       |
 +----+--------------------+------------+------------+
@@ -133,7 +130,10 @@ mysql> SELECT * FROM customers;
 |  3 | sharma@example.com | OVERDUE    | Mr. Sharma |
 +----+--------------------+------------+------------+
 
+```
 mysql> SELECT * FROM employees;
+```
+
 +----+----------------+------------------+-----------------+--------------+--------------------------------------------------------------+
 | id | account_status | email            | hierarchy_level | name         | password                                                     |
 +----+----------------+------------------+-----------------+--------------+--------------------------------------------------------------+
@@ -144,7 +144,10 @@ mysql> SELECT * FROM employees;
 |  5 | SUSPENDED      | teller3@bank.com |               1 | bank_teller3 | $2a$10$Sk7FpOIlO.REvR/1AFO0JeZpiMmFbkIM/.s5hbH7XqpMRNKMGndkS |
 +----+----------------+------------------+-----------------+--------------+--------------------------------------------------------------+
 
+```
 mysql> SELECT * FROM roles_and_authorities ORDER BY id;
+```
+
 +----+-------------------------+
 | id | name                    |
 +----+-------------------------+
@@ -159,7 +162,10 @@ mysql> SELECT * FROM roles_and_authorities ORDER BY id;
 +----+-------------------------+
 
 
+```
 mysql> SELECT * FROM employee_authorities ORDER BY employee_id, authority_id;
+```
+
 +-------------+--------------+
 | employee_id | authority_id |
 +-------------+--------------+
@@ -232,8 +238,6 @@ POST http://localhost:8080/api/v1/login
 Change the KYC status of a customer (manager logged-in)
 ![KYC change successfull](docs/images/9_change_kyc_success.png)
 
-SHOW THE UPDATED RECORD HERE
-
 
 
 Check details of a particular employee (manager logged-in)
@@ -282,8 +286,6 @@ POST http://localhost:8080/api/v1/login
 
 Change the KYC status of a customer whose id is 1 to OVERDUE (teller2 account is logged in)
 ![change kyc status to overdue](docs/images/18_change_kyc.png)
-
-SHOW THE UPDATED RECORD HERE
 
 
 
