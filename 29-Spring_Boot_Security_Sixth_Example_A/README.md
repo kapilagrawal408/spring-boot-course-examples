@@ -122,66 +122,57 @@ Once the application is started, we have following entries in the database table
 mysql> SELECT * FROM customers;
 ```
 
-+----+--------------------+------------+------------+
 | id | email              | kyc_status | name       |
-+----+--------------------+------------+------------+
-|  1 | khan@example.com   | OVERDUE    | Mr. Khan   |
-|  2 | iyer@example.com   | VERIFIED   | Ms. Iyer   |
-|  3 | sharma@example.com | OVERDUE    | Mr. Sharma |
-+----+--------------------+------------+------------+
+|----|--------------------|------------|------------|
+| 1  | khan@example.com   | OVERDUE    | Mr. Khan   |
+| 2  | iyer@example.com   | VERIFIED   | Ms. Iyer   |
+| 3  | sharma@example.com | OVERDUE    | Mr. Sharma |
 
 ```
 mysql> SELECT * FROM employees;
 ```
 
-+----+----------------+------------------+-----------------+--------------+--------------------------------------------------------------+
 | id | account_status | email            | hierarchy_level | name         | password                                                     |
-+----+----------------+------------------+-----------------+--------------+--------------------------------------------------------------+
-|  1 | ACTIVE         | admin@bank.com   |               3 | bank_admin   | $2a$10$Sk7FpOIlO.REvR/1AFO0JeZpiMmFbkIM/.s5hbH7XqpMRNKMGndkS |
-|  2 | ACTIVE         | manager@bank.com |               2 | bank_manager | $2a$10$Sk7FpOIlO.REvR/1AFO0JeZpiMmFbkIM/.s5hbH7XqpMRNKMGndkS |
-|  3 | ACTIVE         | teller1@bank.com |               1 | bank_teller1 | $2a$10$Sk7FpOIlO.REvR/1AFO0JeZpiMmFbkIM/.s5hbH7XqpMRNKMGndkS |
-|  4 | ACTIVE         | teller2@bank.com |               1 | bank_teller2 | $2a$10$Sk7FpOIlO.REvR/1AFO0JeZpiMmFbkIM/.s5hbH7XqpMRNKMGndkS |
-|  5 | SUSPENDED      | teller3@bank.com |               1 | bank_teller3 | $2a$10$Sk7FpOIlO.REvR/1AFO0JeZpiMmFbkIM/.s5hbH7XqpMRNKMGndkS |
-+----+----------------+------------------+-----------------+--------------+--------------------------------------------------------------+
+|----|----------------|------------------|-----------------|--------------|--------------------------------------------------------------|
+| 1  | ACTIVE         | admin@bank.com   | 3               | bank_admin   | $2a$10$Sk7FpOIlO.REvR/1AFO0JeZpiMmFbkIM/.s5hbH7XqpMRNKMGndkS |
+| 2  | ACTIVE         | manager@bank.com | 2               | bank_manager | $2a$10$Sk7FpOIlO.REvR/1AFO0JeZpiMmFbkIM/.s5hbH7XqpMRNKMGndkS |
+| 3  | ACTIVE         | teller1@bank.com | 1               | bank_teller1 | $2a$10$Sk7FpOIlO.REvR/1AFO0JeZpiMmFbkIM/.s5hbH7XqpMRNKMGndkS |
+| 4  | ACTIVE         | teller2@bank.com | 1               | bank_teller2 | $2a$10$Sk7FpOIlO.REvR/1AFO0JeZpiMmFbkIM/.s5hbH7XqpMRNKMGndkS |
+| 5  | SUSPENDED      | teller3@bank.com | 1               | bank_teller3 | $2a$10$Sk7FpOIlO.REvR/1AFO0JeZpiMmFbkIM/.s5hbH7XqpMRNKMGndkS |
 
 ```
 mysql> SELECT * FROM roles_and_authorities ORDER BY id;
 ```
 
-+----+-------------------------+
 | id | name                    |
-+----+-------------------------+
-|  1 | ROLE_TELLER             |
-|  2 | ROLE_MANAGER            |
-|  3 | ROLE_ADMIN              |
-|  4 | VIEW_EMPLOYEES          |
-|  5 | VERIFY_KYC              |
-|  6 | SUSPEND_RESTORE_ACCOUNT |
-|  7 | EXPIRE_ACCOUNT          |
-|  8 | GRANT_REVOKE_AUTHORITY  |
-+----+-------------------------+
-
+|----|-------------------------|
+| 1  | ROLE_TELLER             |
+| 2  | ROLE_MANAGER            |
+| 3  | ROLE_ADMIN              |
+| 4  | VIEW_EMPLOYEES          |
+| 5  | VERIFY_KYC              |
+| 6  | SUSPEND_RESTORE_ACCOUNT |
+| 7  | EXPIRE_ACCOUNT          |
+| 8  | GRANT_REVOKE_AUTHORITY  |
 
 ```
 mysql> SELECT * FROM employee_authorities ORDER BY employee_id, authority_id;
 ```
 
-+-------------+--------------+
 | employee_id | authority_id |
-+-------------+--------------+
-|           1 |            3 |
-|           1 |            4 |
-|           1 |            5 |
-|           1 |            6 |
-|           1 |            7 |
-|           1 |            8 |
-|           2 |            2 |
-|           2 |            4 |
-|           2 |            5 |
-|           3 |            1 |
-|           4 |            1 |
-|           5 |            1 |
-+-------------+--------------+
+|-------------|--------------|
+| 1           | 3            |
+| 1           | 4            |
+| 1           | 5            |
+| 1           | 6            |
+| 1           | 7            |
+| 1           | 8            |
+| 2           | 2            |
+| 2           | 4            |
+| 2           | 5            |
+| 3           | 1            |
+| 4           | 1            |
+| 5           | 1            |
 
 Let us first hit the profile page without making login
 GET http://localhost:8080/api/v1/me
