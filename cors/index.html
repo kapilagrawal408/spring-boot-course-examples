@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><title>CORS Demo — Phase 1</title></head>
+<body>
+  <h2>Simple CORS Request</h2>
+  <button onclick="getProducts()">GET /products</button>
+  <button onclick="addProduct()">POST /products</button>
+
+  <script>
+    const BASE = "http://localhost:8080/api/v1/products";
+
+    async function getProducts() {
+      try {
+        const res = await fetch(BASE);
+        const data = await res.json();
+        alert("GET OK:\n" + JSON.stringify(data));
+      } catch (e) {
+        alert("GET FAILED:\n" + e.message);
+      }
+    }
+
+    async function addProduct() {
+      try {
+        // URLSearchParams => browser sets application/x-www-form-urlencoded => simple request
+        const body = new URLSearchParams({ name: "Pencil", price: "5" });
+        const res = await fetch(BASE, { method: "POST", body });
+        const data = await res.json();
+        alert("POST OK:\n" + JSON.stringify(data));
+      } catch (e) {
+        alert("POST FAILED:\n" + e.message);
+      }
+    }
+  </script>
+</body>
+</html>
